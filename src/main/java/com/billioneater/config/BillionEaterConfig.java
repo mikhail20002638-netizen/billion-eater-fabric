@@ -1,6 +1,6 @@
 package com.billioneater.config;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.minecraftforge.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,7 +13,7 @@ import java.util.Properties;
 
 public final class BillionEaterConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger("billion_eater/config");
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("billion_eater.properties");
+    private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("billion_eater.properties");
 
     public static long MONEY_PER_BLOCK = 1L;
     public static long VICTORY_TARGET = 1_000_000_000L;
