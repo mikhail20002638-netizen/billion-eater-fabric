@@ -18,8 +18,14 @@ public final class EatCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
             dispatcher.register(Commands.literal("eat")
+                .executes(context -> {
+                    context.getSource().sendSuccess(
+                        () -> Component.literal("§6Billion Eater §8— §fкоманды: §a/eat start §7| §c/eat stop §7| §f/eat status"),
+                        false
+                    );
+                    return 1;
+                })
                 .then(Commands.literal("start")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .executes(context -> {
                         EatData.setRunning(context.getSource().getServer(), true);
                         context.getSource().sendSuccess(
@@ -27,7 +33,6 @@ public final class EatCommands {
                         return 1;
                     }))
                 .then(Commands.literal("stop")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .executes(context -> {
                         EatData.setRunning(context.getSource().getServer(), false);
                         context.getSource().sendSuccess(
