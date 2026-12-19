@@ -18,7 +18,6 @@ import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.bus.EventBus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +30,9 @@ public final class BillionEater {
         BillionEaterConfig.load();
         EatCommands.register();
 
-        PlayerInteractEvent.LeftClickBlock.BUS.addListener(BillionEater::onLeftClickBlock);
+        PlayerInteractEvent.LeftClickBlock.BUS.addListener(event -> {
+            return onLeftClickBlock(event);
+        });
         PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 EatData.ensurePlayer(player);
