@@ -12,7 +12,7 @@ description='''Eat blocks, earn money, and race to one billion.'''
 [[dependencies.${mod_id}]]
     modId="forge"
     mandatory=true
-    versionRange="[${forge_version},)"
+    versionRange="[65.1.9,)"
     ordering="NONE"
     side="BOTH"
 
