@@ -2,10 +2,10 @@ name: Build Billion Eater Forge
 
 on:
   push:
-    branches: [ main, forge-26.2 ]
-    tags: [ "v*" ]
+    branches: [ forge-26.2 ]
+    tags: [ "forge-v*" ]
   pull_request:
-    branches: [ main, forge-26.2 ]
+    branches: [ forge-26.2 ]
   workflow_dispatch:
 
 permissions:
