@@ -1,11 +1,11 @@
-name: Build Billion Eater
+name: Build Billion Eater Forge
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, forge-26.2 ]
     tags: [ "v*" ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, forge-26.2 ]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Compile Fabric mod
+    name: Compile Forge mod
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,12 +27,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: "9.9.4"
-      - name: Build remapped JAR
+      - name: Build Forge JAR
         run: gradle --no-daemon clean build
-      - name: Upload mod JAR
+      - name: Upload Forge mod JAR
         uses: actions/upload-artifact@v7
         with:
-          name: billion-eater-fabric-${{ github.sha }}
+          name: billion-eater-forge-${{ github.sha }}
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
