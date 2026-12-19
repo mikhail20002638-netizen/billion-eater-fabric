@@ -42,8 +42,8 @@ public final class EatData {
 
     public static void ensurePlayer(ServerPlayer player) {
         PlayerStats stats = PLAYERS.computeIfAbsent(player.getUUID(),
-            ignored -> new PlayerStats(player.getGameProfile().getName()));
-        stats.setPlayerName(player.getGameProfile().getName());
+            ignored -> new PlayerStats(player.getPlainTextName()));
+        stats.setPlayerName(player.getPlainTextName());
         dirty = true;
     }
 
@@ -51,14 +51,14 @@ public final class EatData {
         if (!running) return;
 
         PlayerStats stats = PLAYERS.computeIfAbsent(player.getUUID(),
-            ignored -> new PlayerStats(player.getGameProfile().getName()));
-        stats.setPlayerName(player.getGameProfile().getName());
+            ignored -> new PlayerStats(player.getPlainTextName()));
+        stats.setPlayerName(player.getPlainTextName());
         stats.addBlock(BillionEaterConfig.MONEY_PER_BLOCK);
         dirty = true;
 
         if (stats.getBalance() >= BillionEaterConfig.VICTORY_TARGET) {
-            player.serverLevel().getServer().getPlayerList().broadcastSystemMessage(
-                Component.literal("§6" + player.getGameProfile().getName() + " достиг миллиарда! Победа!"),
+            player.level().getServer().getPlayerList().broadcastSystemMessage(
+                Component.literal("§6" + player.getPlainTextName() + " достиг миллиарда! Победа!"),
                 false
             );
             running = false;
@@ -67,11 +67,11 @@ public final class EatData {
 
     public static void handleDeath(ServerPlayer player) {
         PlayerStats stats = PLAYERS.computeIfAbsent(player.getUUID(),
-            ignored -> new PlayerStats(player.getGameProfile().getName()));
-        stats.setPlayerName(player.getGameProfile().getName());
+            ignored -> new PlayerStats(player.getPlainTextName()));
+        stats.setPlayerName(player.getPlainTextName());
         stats.loseBalance();
         dirty = true;
-        save(player.serverLevel().getServer());
+        save(player.level().getServer());
     }
 
     public static PlayerStats getStats(UUID playerId) {
@@ -91,9 +91,9 @@ public final class EatData {
             hudTicks = 0;
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 PlayerStats stats = PLAYERS.computeIfAbsent(player.getUUID(),
-                    ignored -> new PlayerStats(player.getGameProfile().getName()));
-                stats.setPlayerName(player.getGameProfile().getName());
-                player.displayClientMessage(
+                    ignored -> new PlayerStats(player.getPlainTextName()));
+                stats.setPlayerName(player.getPlainTextName());
+                player.sendOverlayMessage(
                     Component.literal("§6$" + stats.getBalance() + " §8| §fБлоков съедено: §a" + stats.getBlocksEaten()),
                     true
                 );
