@@ -28,11 +28,22 @@ public final class BillionEater implements ModInitializer {
         EatCommands.register();
 
         AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
-            // The callback runs on both logical sides. Only the server changes the world.
+            /*
+             * AttackBlockCallback is invoked on both logical sides.
+             * SUCCESS on the client sends the block-attack packet to the server.
+             * The authoritative world mutation and money award happen below,
+             * only when that packet is handled on the server.
+             */
+            if (level.isClientSide()) {
+                return player.isSpectator()
+                    ? InteractionResult.PASS
+                    : InteractionResult.SUCCESS;
+            }
+
             if (!(player instanceof ServerPlayer serverPlayer)) {
                 return InteractionResult.PASS;
             }
-            if (!EatData.isRunning()) {
+            if (!EatData.isRunning() || serverPlayer.isSpectator()) {
                 return InteractionResult.PASS;
             }
 
