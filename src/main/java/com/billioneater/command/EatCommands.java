@@ -19,7 +19,7 @@ public final class EatCommands {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
             dispatcher.register(Commands.literal("eat")
                 .then(Commands.literal("start")
-                    .requires(source -> source.hasPermission(2))
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .executes(context -> {
                         EatData.setRunning(context.getSource().getServer(), true);
                         context.getSource().sendSuccess(
@@ -27,7 +27,7 @@ public final class EatCommands {
                         return 1;
                     }))
                 .then(Commands.literal("stop")
-                    .requires(source -> source.hasPermission(2))
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .executes(context -> {
                         EatData.setRunning(context.getSource().getServer(), false);
                         context.getSource().sendSuccess(
