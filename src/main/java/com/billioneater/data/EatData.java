@@ -94,8 +94,7 @@ public final class EatData {
                     ignored -> new PlayerStats(player.getPlainTextName()));
                 stats.setPlayerName(player.getPlainTextName());
                 player.sendOverlayMessage(
-                    Component.literal("§6$" + stats.getBalance() + " §8| §fБлоков съедено: §a" + stats.getBlocksEaten()),
-                    true
+                    Component.literal("§6$" + stats.getBalance() + " §8| §fБлоков съедено: §a" + stats.getBlocksEaten())
                 );
             }
         }
