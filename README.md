@@ -1,6 +1,6 @@
 # Billion Eater — Forge edition
 
-**Minecraft 26.2 · Minecraft Forge 65.1.10 · Java 25**
+**Minecraft 26.2 · Minecraft Forge 65.1.9+ · Java 25**
 
 This is the Forge build of Billion Eater. It is maintained on the `forge-26.2` branch; the original Fabric edition remains on `main`.
 
@@ -23,14 +23,14 @@ This first Forge build ports the current gameplay loop. The custom Steve-like mo
 ## Requirements
 
 - Minecraft Java Edition 26.2
-- Minecraft Forge 65.1.10 or newer in the 65.x line
+- Minecraft Forge 65.1.9 or newer in the 65.x line
 - Java 25
 
 Fabric Loader and Fabric API are not required and should not be used in a Forge profile.
 
 ## Install
 
-1. Install Minecraft Forge 65.1.10 for Minecraft 26.2.
+1. Install Minecraft Forge 65.1.9 for Minecraft 26.2.
 2. Download the `billion-eater-forge-0.1.0.jar` file from the **Artifacts** section of a successful workflow run on the `forge-26.2` branch.
 3. Put that JAR in the Forge profile's `mods` folder.
 4. Launch the Forge 26.2 profile.
